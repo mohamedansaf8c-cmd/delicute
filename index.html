@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARIAM'S DELICUTE | A Little Bite of Happiness</title>
+  <meta name="description" content="Freshly baked, small-batch chocolate brownies made with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&family=Spline+Sans+Mono:wght@500&family=Material+Symbols+Outlined" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f8f0e5;
+      --sand: #ead8bd;
+      --cocoa: #3b211b;
+      --caramel: #75452f;
+      --caramel-light: #b77a52;
+      --text: #504441;
+      --line: #d4c3bf;
+      --note: #fff2e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .serif { font-family: 'Baskervville', serif; }
+    .icon {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-block;
+      letter-spacing: normal;
+      white-space: nowrap;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+    }
+
+    .container { max-width: 1232px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow {
+      font-weight: 700; font-size: 12px; letter-spacing: 0.6px;
+      text-transform: uppercase; color: var(--caramel);
+      display: inline-flex; align-items: center; gap: 12px;
+    }
+    .eyebrow::before {
+      content: ""; width: 40px; height: 1px; background: var(--caramel-light);
+    }
+    h1, h2, h3 { font-family: 'Baskervville', serif; font-weight: 400; color: var(--cocoa); }
+    h1 { font-size: 56px; line-height: 64px; letter-spacing: -0.5px; }
+    h2 { font-size: 40px; line-height: 48px; letter-spacing: -0.25px; }
+    h3 { font-size: 22px; line-height: 28px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 9999px; font-weight: 700; font-size: 14px;
+      letter-spacing: 0.25px; border: 1px solid transparent; cursor: pointer;
+      transition: transform .15s ease, opacity .15s ease;
+      font-family: 'Lato', sans-serif; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: .92; }
+    .btn-dark { background: var(--cocoa); color: #fff; box-shadow: 0 1px 1px #0000000d; }
+    .btn-light { background: #fff; color: var(--cocoa); border-color: var(--cocoa); }
+    .btn-sand { background: var(--sand); color: var(--cocoa); }
+    .btn-block { width: 100%; }
+
+    /* Header */
+    header.topbar {
+      background: #f8f0e5f2; border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(6px);
+    }
+    .topbar .container {
+      height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 9999px; background: var(--cocoa);
+      color: var(--cream); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-name { font-family: 'Baskervville', serif; font-size: 22px; letter-spacing: .55px; color: var(--cocoa); line-height: 1.1; }
+    .brand-tag { font-weight: 700; font-size: 12px; letter-spacing: .4px; color: var(--caramel); }
+    .nav { display: flex; gap: 32px; }
+    .nav a { font-weight: 700; font-size: 14px; letter-spacing: .25px; color: var(--cocoa); }
+    .nav a:hover { color: var(--caramel-light); }
+
+    /* Hero */
+    .hero { padding: 80px 0; }
+    .hero-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px; align-items: center;
+    }
+    .hero-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+      background: var(--sand); border: 1px solid #b77a524d; border-radius: 9999px;
+      padding: 7px 17px; font-weight: 700; font-size: 12px; letter-spacing: .4px; color: var(--cocoa);
+    }
+    .pill .icon { color: var(--caramel); font-size: 16px; }
+    .hero-copy h1 span { display: block; }
+    .lead { font-size: 18px; line-height: 28px; letter-spacing: .1px; max-width: 560px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 8px; }
+    .quote {
+      background: var(--note); border: 1px solid #b77a5259; border-radius: 16px;
+      padding: 21px; box-shadow: 0 1px 1px #0000000d; transform: rotate(-1deg);
+      font-family: 'Baskervville', serif; font-style: italic; font-size: 22px; line-height: 28px;
+      color: var(--cocoa); display: flex; gap: 12px; align-items: flex-start; max-width: 460px; margin-top: 12px;
+    }
+    .quote .icon { color: var(--caramel-light); font-size: 22px; margin-top: 2px; }
+
+    .hero-photo {
+      grid-column: 6 / span 7; position: relative; border-radius: 28px; overflow: hidden;
+      border: 1px solid #b77a5240; background: var(--sand);
+      box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    }
+    .hero-photo .photo { width: 100%; aspect-ratio: 696.67 / 388.61; }
+    .batch-card {
+      position: absolute; left: 24px; bottom: 16px; max-width: 320px; padding: 13px 42px 13px 17px;
+      background: #f8f0e5f2; border: 1px solid #b77a524d; border-radius: 16px;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    .batch-card small { display: block; font-weight: 700; font-size: 12px; letter-spacing: .4px; color: var(--caramel); }
+    .batch-card strong { font-family: 'Baskervville', serif; font-size: 18px; line-height: 24px; color: var(--cocoa); font-weight: 700; }
+
+    /* Photo placeholders: tinted box; image shows when file exists in /images */
+    .photo { position: relative; background: linear-gradient(135deg, #ead8bd, #d4b48f); overflow: hidden; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* About */
+    .section-about {
+      background: #ead8bd8c; border-top: 1px solid #b77a5233; border-bottom: 1px solid #b77a5233;
+      padding: 97px 0;
+    }
+    .about-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 56px; align-items: center; }
+    .about-photo {
+      grid-column: 1 / span 6; background: #fff; border: 1px solid var(--line); border-radius: 28px;
+      padding: 13px; box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    .about-photo .photo { aspect-ratio: 562 / 419.63; border-radius: 16px; }
+    .about-copy { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .about-copy p.lead { max-width: 600px; }
+    .feature-row { display: flex; gap: 16px; }
+    .feature {
+      flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 21px; display: flex; flex-direction: column; gap: 6px;
+      box-shadow: 0 1px 1px #0000000d;
+    }
+    .feature .icon { font-size: 28px; color: var(--caramel-light); }
+    .feature h3 { margin-top: 4px; }
+    .feature p { font-size: 16px; line-height: 24px; letter-spacing: .15px; }
+    .about-copy .quote { transform: rotate(1deg); background: #fff; border-color: #b77a5266; color: var(--caramel); }
+
+    /* Gallery */
+    .section-menu { padding: 96px 0; }
+    .menu-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 48px; }
+    .menu-head-copy { display: flex; flex-direction: column; gap: 12px; max-width: 672px; }
+    .menu-head .quote { transform: rotate(-1deg); background: var(--sand); max-width: 322px; margin: 0; font-size: 22px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 1px 2px 0 #0000000d; display: flex; flex-direction: column;
+    }
+    .card .photo { height: 289px; background: var(--sand); }
+    .card-body { padding: 24px; display: flex; flex-direction: column; gap: 20px; flex: 1; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .price { font-family: 'Spline Sans Mono', monospace; font-weight: 500; font-size: 15px; color: var(--caramel); white-space: nowrap; }
+    .card p { font-size: 16px; line-height: 24px; letter-spacing: .15px; }
+    .card .btn { width: 100%; padding: 12px 20px; margin-top: auto; }
+
+    /* Reviews */
+    .section-reviews {
+      background: #ead8bd8c; border-top: 1px solid #b77a5233; border-bottom: 1px solid #b77a5233;
+      padding: 97px 0;
+    }
+    .reviews-head { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; margin: 0 auto 48px; max-width: 672px; }
+    .reviews-head .eyebrow { justify-content: center; }
+    .reviews-head .eyebrow::after { content: ""; width: 40px; height: 1px; background: var(--caramel-light); }
+    .reviews-head .eyebrow::before { display: none; }
+    .reviews-grid { display: flex; gap: 32px; align-items: stretch; }
+    .review {
+      flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 29px; display: flex; flex-direction: column; gap: 32px; box-shadow: 0 1px 1px #0000000d;
+    }
+    .stars { display: flex; gap: 4px; color: var(--caramel-light); }
+    .stars .icon { font-size: 18px; font-variation-settings: 'FILL' 1; }
+    .review-text { font-size: 18px; line-height: 28px; letter-spacing: .1px; color: var(--cocoa); }
+    .review-author {
+      margin-top: auto; border-top: 1px solid #d4c3bf99; padding-top: 17px;
+      display: flex; gap: 12px; align-items: center;
+    }
+    .avatar {
+      width: 48px; height: 48px; border-radius: 9999px; border: 1px solid #b77a524d;
+      background: var(--sand); overflow: hidden; flex-shrink: 0; position: relative;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .review-author strong { display: block; font-family: 'Baskervville', serif; font-weight: 700; font-size: 18px; color: var(--cocoa); line-height: 24px; }
+    .review-author span { font-weight: 700; font-size: 12px; letter-spacing: .4px; color: var(--text); }
+
+    /* Feedback / form */
+    .section-form { padding: 96px 24px; }
+    .form-card {
+      position: relative; max-width: 848px; margin: 0 auto; background: #fff; border: 1px solid var(--line);
+      border-radius: 28px; padding: 41px; display: flex; flex-direction: column; align-items: center; gap: 32px;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+    }
+    .form-head { text-align: center; display: flex; flex-direction: column; gap: 8px; max-width: 576px; }
+    .form-head .eyebrow { justify-content: center; }
+    .form-head .eyebrow::before { display: none; }
+    .form-head p { font-size: 16px; line-height: 24px; letter-spacing: .15px; }
+    form.feedback-form {
+      width: 100%; max-width: 766px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-weight: 700; font-size: 14px; letter-spacing: .25px; color: var(--cocoa); }
+    .field input {
+      font-family: 'Lato', sans-serif; font-size: 16px; letter-spacing: .15px; color: var(--cocoa);
+      background: var(--cream); border: 1px solid var(--line); border-radius: 6px;
+      padding: 15px 17px; width: 100%; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .field input::placeholder { color: var(--text); opacity: .75; }
+    .field input:focus { border-color: var(--caramel-light); box-shadow: 0 0 0 3px #b77a5233; }
+    .form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding-top: 8px; flex-wrap: wrap; }
+    #formStatus { font-size: 14px; font-weight: 700; margin-right: auto; }
+    #formStatus.ok { color: #2e6b3a; }
+    #formStatus.err { color: #9b2d20; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Offer / CTA */
+    .section-offer {
+      background: var(--cocoa); padding: 96px 0; color: var(--sand);
+    }
+    .offer-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px; align-items: center; }
+    .offer-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .offer-copy .eyebrow { color: var(--sand); }
+    .offer-copy h2 { color: var(--cream); }
+    .offer-copy p { font-size: 18px; line-height: 28px; color: var(--sand); }
+    .offer-actions { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 8px; }
+    .offer-photo {
+      grid-column: 7 / span 6; border-radius: 28px; overflow: hidden; border: 1px solid #b77a524d;
+      box-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+    }
+    .offer-photo .photo { aspect-ratio: 594 / 331.33; }
+
+    /* Footer */
+    footer { background: var(--cocoa); border-top: 1px solid #b77a5240; color: var(--sand); }
+    .footer-grid {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px;
+      border-bottom: 1px solid #b77a5240; padding: 56px 0 41px;
+    }
+    .foot-brand { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 16px; }
+    .foot-brand .row { display: flex; align-items: center; gap: 12px; }
+    .foot-brand .brand-mark { background: var(--sand); color: var(--cocoa); }
+    .foot-brand .brand-name { color: var(--cream); font-size: 28px; line-height: 36px; }
+    .foot-brand p { max-width: 384px; font-size: 16px; line-height: 24px; letter-spacing: .15px; }
+    .socials { display: flex; gap: 12px; padding-top: 8px; }
+    .socials a {
+      width: 40px; height: 40px; border-radius: 9999px; background: #75452f80; border: 1px solid #b77a524d;
+      display: flex; align-items: center; justify-content: center; color: var(--sand); font-size: 16px;
+    }
+    .socials a:hover { background: var(--caramel); }
+    .foot-col { display: flex; flex-direction: column; gap: 12px; }
+    .foot-col.explore { grid-column: 6 / span 3; }
+    .foot-col.contact { grid-column: 9 / span 4; }
+    .foot-col h3 { color: var(--cream); font-size: 22px; line-height: 28px; }
+    .foot-col a, .foot-col li { font-size: 16px; line-height: 24px; letter-spacing: .15px; color: var(--sand); }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-col ul li { display: flex; gap: 10px; align-items: flex-start; }
+    .foot-col ul li .icon { color: var(--caramel-light); font-size: 18px; margin-top: 3px; }
+    .foot-col a:hover { color: #fff; }
+    .foot-bottom {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 24px 0 0; font-weight: 700; font-size: 12px; letter-spacing: .4px; color: #ead8bdcc; flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav { gap: 20px; }
+      h1 { font-size: 46px; line-height: 54px; }
+      h2 { font-size: 34px; line-height: 42px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .hero-grid, .about-grid, .offer-grid, .footer-grid { grid-template-columns: 1fr; }
+      .hero-copy, .hero-photo, .about-photo, .about-copy, .offer-copy, .offer-photo,
+      .foot-brand, .foot-col.explore, .foot-col.contact { grid-column: auto; }
+      .menu-head { flex-direction: column; align-items: flex-start; }
+      .reviews-grid, .feature-row { flex-direction: column; }
+      .form-card { padding: 28px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .topbar .container { height: 72px; }
+      .brand-name { font-size: 18px; }
+      .brand-tag { display: none; }
+      h1 { font-size: 38px; line-height: 46px; }
+      h2 { font-size: 28px; line-height: 36px; }
+      .product-grid { grid-template-columns: 1fr; }
+      form.feedback-form { grid-template-columns: 1fr; }
+      .hero, .section-about, .section-menu, .section-reviews, .section-offer { padding: 56px 0; }
+      .section-form { padding: 56px 18px; }
+      .topbar .btn { padding: 10px 16px; font-size: 13px; }
+      .batch-card { position: static; margin: 12px; max-width: none; }
+      .hero-photo { display: flex; flex-direction: column; }
+      .hero-photo .photo { aspect-ratio: 4 / 3; }
+      .quote { font-size: 19px; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Header / Top Navigation -->
+  <header class="topbar">
+    <div class="container">
+      <a href="#home" class="brand">
+        <span class="brand-mark"><span class="icon">cookie</span></span>
+        <span>
+          <span class="brand-name" style="display:block">MARIAM'S DELICUTE</span>
+          <span class="brand-tag" style="display:block">Baked with Love, Served with Happiness.</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#brownies">Brownies</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#order" class="btn btn-dark">Order Now</a>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><span class="icon">oven_gen</span> Welcome to MARIAM'S DELICUTE</span>
+          <h1>A Little Bite<span>of Happiness.</span></h1>
+          <p class="lead">Freshly baked with love, rich in chocolate, and made to make your sweetest moments even sweeter.</p>
+          <div class="cta-row">
+            <a href="#brownies" class="btn btn-dark">Explore Our Brownies <span class="icon">arrow_downward</span></a>
+            <a href="#order" class="btn btn-light">Order Now</a>
+          </div>
+          <div class="quote">
+            <span class="icon">format_quote</span>
+            <span>"Some cravings just can't wait.<br>Especially chocolate ones."</span>
+          </div>
+        </div>
+
+        <div class="hero-photo" role="img" aria-label="Freshly baked fudgy chocolate brownies with glossy cracked tops, melted chocolate drizzle, chocolate chunks, and a soft gooey interior">
+          <div class="photo">
+            <img src="images/hero-brownies.jpg" alt="" onerror="this.remove()" />
+          </div>
+          <div class="batch-card">
+            <small>Today's Kitchen Batch</small>
+            <strong>72% Single-Origin Dark Cocoa &amp;<br>Cultured Butter</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. About Our Brownies -->
+  <section class="section-about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-photo">
+          <div class="photo">
+            <img src="images/about-cooling-rack.jpg" alt="Homemade brownies cooling on a wire rack beside melted dark chocolate and dusted cocoa on a warm bakery table" onerror="this.remove()" />
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <span class="eyebrow">About Us</span>
+          <h2>Every Brownie Has<br>a Little Love in It.</h2>
+          <p class="lead">At MARIAM'S DELICUTE, we believe happiness can be homemade. Every brownie is prepared with care, delicious ingredients and a whole lot of love. From the first bite to the last crumb, we want every moment to feel special.</p>
+          <div class="feature-row">
+            <div class="feature">
+              <span class="icon">local_fire_department</span>
+              <h3>Slow-Melted Cocoa</h3>
+              <p>Hand-whisked dark chocolate and browned butter for a paper-thin crackly crust.</p>
+            </div>
+            <div class="feature">
+              <span class="icon">oven_gen</span>
+              <h3>Baked to Order</h3>
+              <p>Cut into generous squares and tucked into parchment boxes while still warm.</p>
+            </div>
+          </div>
+          <div class="quote">
+            <span>"A little messy, a little gooey, and completely worth it."</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Brownie Gallery / Menu -->
+  <section class="section-menu" id="brownies">
+    <div class="container">
+      <div class="menu-head">
+        <div class="menu-head-copy">
+          <span class="eyebrow">Fresh from the Oven</span>
+          <h2>Our Brownie Collection</h2>
+          <p class="lead">Choose your favorites individually or build a ribbon-tied box to share at the table.</p>
+        </div>
+        <div class="quote">
+          <span>"You bring the appetite. We'll bring the brownies."</span>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <article class="card">
+          <div class="photo"><img src="images/classic-brownie.jpg" alt="Classic Fudgy Chocolate Brownie with shiny cracked crust and gooey center" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Classic Fudgy Chocolate Brownie</h3>
+              <span class="price">$4.50</span>
+            </div>
+            <p>Our original recipe with a glossy, paper-thin cracked top and a rich, slow-melting fudgy center.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="images/double-chocolate.jpg" alt="Double Chocolate Brownie packed with melting dark chocolate chunks and drizzle" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Double Chocolate Brownie</h3>
+              <span class="price">$5.25</span>
+            </div>
+            <p>Deep dark cocoa batter folded with generous chunks of bittersweet chocolate that stay molten inside.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="images/walnut-brownie.jpg" alt="Walnut Brownie topped with toasted golden walnut halves" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Walnut Brownie</h3>
+              <span class="price">$5.50</span>
+            </div>
+            <p>Oven-toasted California walnuts folded through velvety chocolate for a warm, nutty crunch in every square.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="images/truffle-brownie.jpg" alt="Chocolate Truffle Brownie crowned with silky ganache and cocoa dusting" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Chocolate Truffle Brownie</h3>
+              <span class="price">$6.00</span>
+            </div>
+            <p>Finished with a thick crown of whipped dark chocolate ganache and a delicate dusting of Dutch cocoa.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="images/white-chocolate-blondie.jpg" alt="Golden White Chocolate Blondie with caramelized edges and creamy white chocolate chunks" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>White Chocolate Blondie</h3>
+              <span class="price">$4.75</span>
+            </div>
+            <p>Brown-butter vanilla bean dough caramelized at the edges and studded with creamy white chocolate chunks.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo"><img src="images/choco-chip-brownie.jpg" alt="Choco Chip Brownie studded with melty semi-sweet chocolate chips" onerror="this.remove()" /></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>Choco Chip Brownie</h3>
+              <span class="price">$4.95</span>
+            </div>
+            <p>Soft, chewy cocoa crumb topped with a generous scatter of semi-sweet chocolate chips baked to a gentle melt.</p>
+            <a href="#order" class="btn btn-dark">Order Now</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Customer Reviews -->
+  <section class="section-reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-head">
+        <span class="eyebrow">Kind Words from the Table</span>
+        <h2>Loved by Chocolate Lovers</h2>
+        <p class="lead" style="font-size:16px;line-height:24px;letter-spacing:.15px">Sample customer impressions illustrating how guests enjoy our small-batch brownies.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review">
+          <div class="stars">
+            <span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span>
+          </div>
+          <p class="review-text">"That first bite was all I needed. So soft, so chocolatey, and honestly worth every bite!"</p>
+          <div class="review-author">
+            <div class="avatar"><img src="images/reviewer-claire.jpg" alt="" onerror="this.remove()" /></div>
+            <div><strong>Claire M.</strong><span>Sample Review</span></div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div class="stars">
+            <span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span>
+          </div>
+          <p class="review-text">"The brownies were incredibly fresh. My family loved them!"</p>
+          <div class="review-author">
+            <div class="avatar"><img src="images/reviewer-david.jpg" alt="" onerror="this.remove()" /></div>
+            <div><strong>David K.</strong><span>Sample Review</span></div>
+          </div>
+        </div>
+
+        <div class="review">
+          <div class="stars">
+            <span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span><span class="icon">star</span>
+          </div>
+          <p class="review-text">"Finally found brownies that taste homemade. Definitely ordering again!"</p>
+          <div class="review-author">
+            <div class="avatar"><img src="images/reviewer-priya.jpg" alt="" onerror="this.remove()" /></div>
+            <div><strong>Priya S.</strong><span>Sample Review</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Feedback Form (name, email, phone only) -->
+  <section class="section-form" id="contact">
+    <div class="form-card">
+      <div class="form-head">
+        <span class="eyebrow">Share Your Bite</span>
+        <h2>Leave Us a Note</h2>
+        <p>Tried a warm square recently? Tell us which brownie made your day.</p>
+      </div>
+
+      <form class="feedback-form" id="leadForm" novalidate>
+        <div class="field">
+          <label for="name">Customer name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="field full">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
+        </div>
+        <div class="form-actions">
+          <p id="formStatus" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-dark" id="submitBtn">Submit</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. Special Offer / Call-to-Action -->
+  <section class="section-offer" id="order">
+    <div class="container">
+      <div class="offer-grid">
+        <div class="offer-copy">
+          <span class="eyebrow">Hand-Packed Gift Boxes</span>
+          <h2>Make Your Day Sweeter with<br>MARIAM'S DELICUTE.</h2>
+          <p>Good days deserve brownies. Bad days need them even more!</p>
+          <div class="offer-actions">
+            <a href="#contact" class="btn btn-sand"><span class="icon">shopping_bag</span> Order Your Brownie Box</a>
+            <a href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener noreferrer" class="btn btn-light" style="background:transparent;color:var(--cream);border-color:var(--cream)">
+              <span class="icon">verified</span> Free Audit for ₹1
+            </a>
+          </div>
+        </div>
+        <div class="offer-photo">
+          <div class="photo">
+            <img src="images/gift-box.jpg" alt="Luxury kraft bakery gift box tied with warm caramel ribbon filled with assorted homemade brownies" onerror="this.remove()" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="foot-brand">
+          <div class="row">
+            <span class="brand-mark"><span class="icon">cookie</span></span>
+            <span class="brand-name">MARIAM'S DELICUTE</span>
+          </div>
+          <p>Baked with Love, Served with Happiness. A homemade bakery crafting small-batch, deeply chocolatey brownies with real butter, rich cocoa, and warm hospitality.</p>
+          <div class="socials">
+            <a href="#" aria-label="Instagram"><span class="icon">photo_camera</span></a>
+            <a href="#" aria-label="Facebook"><span class="icon">thumb_up</span></a>
+            <a href="#" aria-label="Pinterest"><span class="icon">push_pin</span></a>
+          </div>
+        </div>
+
+        <div class="foot-col explore">
+          <h3>Explore</h3>
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#brownies">Brownies</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="foot-col contact">
+          <h3>Visit &amp; Contact</h3>
+          <ul>
+            <li><span class="icon">location_on</span><span>214 Baker's Lane, Suite 4 (Placeholder Address)</span></li>
+            <li><span class="icon">chat</span><span>WhatsApp: +1 (555) 876-5432</span></li>
+            <li><span class="icon">call</span><span>(555) 234-8910</span></li>
+            <li><span class="icon">mail</span><span>hello@mariamsdelicute.example</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 MARIAM'S DELICUTE. All rights reserved.</span>
+        <span>Baked with Love, Served with Happiness.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Apps Script Web App URL (deployed Code.gs)
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3xiEwmJuukvGfdDskgztSp8lmfP6fJD8KRqhMEmqyIF4uHu-2E03ouvW1wwE_KdXUvw/exec";
+
+    var form = document.getElementById("leadForm");
+    var statusEl = document.getElementById("formStatus");
+    var submitBtn = document.getElementById("submitBtn");
+
+    function showSuccess() {
+      statusEl.className = "ok";
+      statusEl.textContent = "Thank you! Your details have been received.";
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      statusEl.className = "err";
+      statusEl.textContent = "Something went wrong. Please try again.";
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+
+      if (!name || !email || !phone) {
+        statusEl.className = "err";
+        statusEl.textContent = "Please fill in name, email and phone.";
+        return;
+      }
+
+      statusEl.className = "";
+      statusEl.textContent = "Sending...";
+      submitBtn.disabled = true;
+
+      var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(function () { showSuccess(); })
+        .catch(function () { showError(); });
+    });
+  </script>
+</body>
+</html>
